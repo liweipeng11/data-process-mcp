@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  icbc-mcp:
+    image: icbc-mcp-runtime:latest
+    container_name: icbc-mcp
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    volumes:
+      - ./node_modules:/app/node_modules:ro
+      - ./dist:/app/dist:ro
+      - ./src:/app/src:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

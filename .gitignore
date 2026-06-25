@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# 本地环境变量文件，避免敏感配置误提交
+.env
+.env.*
+
+# 编辑器和系统生成文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
